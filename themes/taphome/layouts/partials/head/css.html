@@ -1,0 +1,23 @@
+{{- $entry := resources.Get "css/main.scss" -}}
+{{- $opts := dict
+"outputStyle" (cond hugo.IsDevelopment "expanded" "compressed")
+"targetPath"  "css/main.css"
+"transpiler"  "libsass"
+-}}
+{{- $compiled := $entry | css.Sass $opts -}}
+
+{{- if hugo.IsDevelopment -}}
+    <link rel="stylesheet" href="{{ $compiled.RelPermalink }}">
+{{- else -}}
+    {{- with $compiled | fingerprint -}}
+        <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+    {{- end -}}
+{{- end -}}
+
+{{ range resources.Match "fonts/**/*" }}
+    {{ .Publish }}
+{{ end }}
+
+{{ range resources.Match "images/**" }}
+    {{ .Publish }}
+{{ end }}

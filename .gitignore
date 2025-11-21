@@ -1,0 +1,6 @@
+/node_modules/
+/public
+/.idea
+/resources/_gen
+.tool-versions
+.hugo_build.lock

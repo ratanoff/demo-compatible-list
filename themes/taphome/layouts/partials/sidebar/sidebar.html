@@ -1,0 +1,8 @@
+<div class="sidebar-wrapper">
+    <div class="sidebar">
+        {{ $filters := partial "filters/collect.html" }}
+        {{ range $key, $vals := $filters}}
+            {{ partial "sidebar/section.html" (dict "key" $key "vals" $vals) }}
+        {{ end }}
+    </div>
+</div>
